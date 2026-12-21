@@ -1,0 +1,105 @@
+/* =========================================
+   GRAPH VISUAL
+========================================= */
+
+.graph-visual {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  flex: 1;
+  min-width: 0;
+  padding: 24px;
+  background: transparent;
+  border: none;
+}
+
+.graph-heading,
+.graph-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #aebbc9;
+}
+
+.live-status {
+  color: #477fea;
+}
+
+/* Only the actual graph floats */
+
+.graph-animation {
+  animation: ghostFloat 5s ease-in-out infinite;
+}
+
+.graph-svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  margin: 20px 0;
+}
+
+.graph-svg line {
+  stroke: rgba(66, 221, 235, 0.45);
+  stroke-width: 1.5;
+}
+
+.graph-svg circle {
+  fill: #42ddeb;
+  stroke: #f1f5f9;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 5px rgba(66, 221, 235, 0.7));
+}
+
+.graph-footer {
+  border-top: 1px solid rgba(174, 187, 201, 0.15);
+  padding-top: 15px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes ghostFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+  .graph-visual {
+    flex: none;
+    padding: 15px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 550px) {
+  .graph-visual {
+    padding: 8px;
+  }
+
+  .graph-heading,
+  .graph-footer {
+    font-size: 9px;
+  }
+}
+
+/* Accessibility: respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .graph-animation {
+    animation: none;
+  }
+}
